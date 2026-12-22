@@ -1,11 +1,12 @@
-package vn.address.admin;
+package vn.address.repository;
 
 import java.util.List;
 import java.util.Optional;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
-import vn.address.text.VietnameseText;
+import vn.address.domain.LegacyWard;
 
+/** Tra cứu xã/phường cũ (trước 1/7/2025). */
 @Repository
 public class WardRepository {
     private static final String SELECT_LEGACY = """
@@ -30,25 +31,10 @@ public class WardRepository {
     }
 
     /** Tên phường trùng nhau rất nhiều (Phường 1, Tân Định...), nên kết quả là danh sách. */
-    public List<LegacyWard> findLegacyByName(String name) {
+    public List<LegacyWard> findLegacyByNormalizedName(String normalizedName) {
         return jdbc.sql(SELECT_LEGACY + " AND w.name_normalized = :name ORDER BY w.code LIMIT 100")
-                .param("name", VietnameseText.normalize(name))
+                .param("name", normalizedName)
                 .query(LegacyWard.class)
-                .list();
-    }
-
-    public List<WardSuccessor> findSuccessors(String legacyCode) {
-        return jdbc.sql("""
-                        SELECT n.code, n.name, p.name AS province, m.is_partial AS partial, m.source
-                        FROM ward_mapping m
-                        JOIN admin_unit o ON o.id = m.old_ward_id
-                        JOIN admin_unit n ON n.id = m.new_ward_id
-                        JOIN admin_unit p ON p.id = n.parent_id
-                        WHERE o.era = 'OLD' AND o.level = 'WARD' AND o.code = :code
-                        ORDER BY n.code
-                        """)
-                .param("code", legacyCode)
-                .query(WardSuccessor.class)
                 .list();
     }
 }

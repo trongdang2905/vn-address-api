@@ -20,6 +20,24 @@ Chạy test: `mvn test`
 
 Chạy với PostgreSQL thật: đặt `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` rồi `mvn spring-boot:run`.
 
+## Cấu trúc
+
+Kiến trúc 3 lớp, gọi một chiều **Controller → Service → Repository**:
+
+```
+vn/address/
+├── controller/   Nhận request, trả response. Không chứa logic, không gọi DB.
+├── service/      Logic nghiệp vụ và transaction.
+├── repository/   Truy vấn SQL (JdbcClient). Không chứa logic.
+├── dto/          Dữ liệu trả ra API.
+├── domain/       Kiểu dữ liệu nghiệp vụ: Era, Level, LegacyWard, WardSuccessor.
+├── exception/    Exception và GlobalExceptionHandler (lỗi theo RFC 9457).
+├── config/       Nạp dữ liệu khi khởi động.
+└── util/         Chuẩn hoá văn bản tiếng Việt.
+```
+
+Test service dùng Mockito, không cần DB. Test controller và import chạy với PostgreSQL nhúng.
+
 ## Quyết định thiết kế
 
 - **Khoá là `(era, level, code)`, không phải `code`.** Mã được dùng lại: `26737` là phường Đa Kao

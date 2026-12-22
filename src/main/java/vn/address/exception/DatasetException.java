@@ -1,4 +1,4 @@
-package vn.address.dataset;
+package vn.address.exception;
 
 public class DatasetException extends RuntimeException {
     public DatasetException(String message) {

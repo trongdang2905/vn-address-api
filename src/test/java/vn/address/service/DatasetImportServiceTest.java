@@ -1,4 +1,4 @@
-package vn.address.dataset;
+package vn.address.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -12,11 +12,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import vn.address.exception.DatasetException;
 import vn.address.EmbeddedPostgresConfig;
 
 @SpringBootTest
 @Import(EmbeddedPostgresConfig.class)
-class DatasetImporterTest {
+class DatasetImportServiceTest {
     private static final String UNITS = """
             era,level,code,name,parent_code
             OLD,WARD,00001,Phường Thử,001
@@ -27,7 +28,7 @@ class DatasetImporterTest {
             """;
 
     @Autowired
-    DatasetImporter importer;
+    DatasetImportService importer;
     @Autowired
     JdbcClient jdbc;
     @TempDir

@@ -1,4 +1,4 @@
-package vn.address.api;
+package vn.address.controller;
 
 import static org.hamcrest.Matchers.contains;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;

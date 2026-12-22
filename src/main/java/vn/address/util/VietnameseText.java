@@ -1,4 +1,4 @@
-package vn.address.text;
+package vn.address.util;
 
 import java.text.Normalizer;
 import java.util.ArrayList;

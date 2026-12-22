@@ -1,4 +1,4 @@
-package vn.address.text;
+package vn.address.util;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

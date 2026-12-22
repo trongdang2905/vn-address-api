@@ -1,4 +1,4 @@
-package vn.address.admin;
+package vn.address.domain;
 
 public enum Level {
     PROVINCE, DISTRICT, WARD;
