@@ -1,0 +1,18 @@
+era,level,code,name,parent_code
+OLD,PROVINCE,79,Thành phố Hồ Chí Minh,
+OLD,DISTRICT,760,Quận 1,79
+OLD,WARD,26734,Phường Tân Định,760
+OLD,WARD,26737,Phường Đa Kao,760
+OLD,WARD,26740,Phường Bến Nghé,760
+OLD,WARD,26743,Phường Bến Thành,760
+OLD,WARD,26746,Phường Nguyễn Thái Bình,760
+OLD,WARD,26749,Phường Phạm Ngũ Lão,760
+OLD,WARD,26752,Phường Cầu Ông Lãnh,760
+OLD,WARD,26755,Phường Cô Giang,760
+OLD,WARD,26758,Phường Nguyễn Cư Trinh,760
+OLD,WARD,26761,Phường Cầu Kho,760
+NEW,PROVINCE,79,Thành phố Hồ Chí Minh,
+NEW,WARD,26737,Phường Tân Định,79
+NEW,WARD,26740,Phường Sài Gòn,79
+NEW,WARD,26743,Phường Bến Thành,79
+NEW,WARD,26758,Phường Cầu Ông Lãnh,79

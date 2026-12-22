@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: vn-address-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/vn_address}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:}
+  mvc:
+    problemdetails:
+      enabled: true
+
+address:
+  dataset:
+    import-on-startup: true
+    # Thư mục chứa admin_units.csv và ward_mappings.csv
+    location: ${DATASET_LOCATION:classpath:dataset/}
